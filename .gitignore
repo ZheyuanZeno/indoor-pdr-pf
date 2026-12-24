@@ -12,10 +12,11 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
-outputs/
+outputs/results/
 *.png
 *.gif
 !docs/*.png
+!outputs/figures/*.png
 
 # IDE / OS
 .vscode/

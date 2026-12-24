@@ -14,6 +14,8 @@
 
 ![轨迹对比示例](docs/trajectory_example.png)
 
+全部结果：[每条轨迹的误差](outputs/summary.md)、[详细指标](outputs/metrics.csv)、[17 张图](outputs/figures)。
+
 ## 环境配置
 
 需要 Python 3.12（在 3.12.10、Windows 11 上测试过）。在本文件夹打开 PowerShell：
@@ -51,7 +53,7 @@ python -m venv .venv
 | `figures/error_cdf.png` | 误差累计分布图 |
 | `figures/<轨迹>_trajectories.png` | 三种方法与真值路标的轨迹对比 |
 | `figures/<轨迹>_map.png` | 地图、软约束热力图与路标的对齐检查 |
-| `results/*.npz` | 粒子滤波原始结果（第一个随机种子） |
+| `results/*.npz` | 粒子滤波原始结果（第一个随机种子），不上传，运行后生成 |
 
 对比的三种方法：**Pure PDR**（不用地图）、**PF-Hard**（粒子不能穿墙）、**PF-Hard+Soft**（再加上离墙越近权重越低）。
 
