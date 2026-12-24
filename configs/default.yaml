@@ -1,0 +1,49 @@
+# Global configuration for Offline Map-Aided PDR Particle Filter
+# Shared across Member A (map_data & evaluation), Member B (pdr), and Member C (pf)
+
+experiment:
+  seed: 42
+  output_dir: "outputs"
+
+data:
+  sampling_rate_hz: 50.0          # Unified resampling frequency for IMU logs
+  gravity: 9.80665                # Standard gravity (m/s^2)
+
+map:
+  resolution_m: 0.1               # Grid resolution (meters per cell)
+  min_wall_dist_m: 0.3            # Soft constraint: distance below this gets min_likelihood
+  max_wall_dist_m: 0.8            # Soft constraint: distance above this gets 1.0
+  min_likelihood: 0.05            # Floor likelihood near walls (eps > 0)
+  cache_dir: "data/processed/map_cache"
+
+pdr:
+  attitude_method: "complementary_rk4"   # Options: "complementary_rk4", "rotation_vector"
+  ahrs_kp: 1.0                           # PI proportional gain for 6-axis complementary filter
+  ahrs_ki: 0.005                         # PI integral gain for 6-axis complementary filter
+  heading_sign: 1.0                      # +1.0 or -1.0 if coordinate yaw sign needs inversion
+  step_detect_method: "zero_crossing"    # Options: "zero_crossing", "vertical_peak"
+  lowpass_cutoff_hz: 2.2                 # Butterworth low-pass cutoff frequency
+  lowpass_order: 2                       # Butterworth filter order
+  acc_threshold: 0.07                    # Normalized acceleration threshold for zero-crossing
+  min_step_interval_s: 0.4               # Refractory period between consecutive steps
+  step_length_method: "weinberg"         # Options: "weinberg", "linear_freq_acc"
+  weinberg_gain: 0.48                    # K in L = K * (a_max - a_min)^(1/4), m/s^2; calibrated on the sample traces
+  linear_step_params: [0.132, 0.123, 0.225]  # [c1, c2, c3] for linear_freq_acc
+  min_step_length_m: 0.25
+  max_step_length_m: 1.35
+
+pf:
+  num_particles: 1000
+  init_pos_std_m: 0.3                    # Initial Gaussian position spread around initial_pos
+  init_heading_std_rad: 0.15             # Initial Gaussian heading spread around initial_heading
+  step_noise_std_m: 0.12                 # Process noise std for step length (m)
+  heading_noise_std_rad: 0.08            # Process noise std for delta heading (rad)
+  use_hard_constraints: true             # Enable wall-crossing and walkable hard constraints
+  use_soft_constraints: true             # Enable wall-distance soft likelihood weighting
+  soft_likelihood_beta: 1.0              # Exponent beta controlling soft constraint sharpness
+  resampling_method: "systematic"        # Options: "systematic", "stratified", "multinomial"
+  neff_ratio_threshold: 0.5              # Trigger resampling when N_eff < ratio * N
+  roughening_pos_std_m: 0.03             # Post-resampling position jitter std (m)
+  roughening_heading_std_rad: 0.02       # Post-resampling heading jitter std (rad)
+  extinction_max_retries: 3              # Backtrack retries when all particles die
+  extinction_noise_scale: 2.5            # Noise inflation factor during extinction recovery
