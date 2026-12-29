@@ -9,6 +9,7 @@ import numpy as np
 
 from src.common.schemas import FilterResult, StepSequence, wrap_angle
 from src.map_data.map_model import BaseMapModel
+from src.map_data.soft_constraints import SoftConstraints
 
 from .motion_model import propagate
 from .resampling import RESAMPLERS, compute_neff, roughen
@@ -18,7 +19,8 @@ class MapParticleFilter:
     """Particle filter correcting PDR drift with map constraints.
 
     Hard constraints zero the weight of particles that leave walkable space or cross a
-    wall; soft constraints weight the others by the wall-distance likelihood.
+    wall; soft constraints weight the others by the wall-distance likelihood, or by the
+    `soft_constraints` object when one is given.
     """
 
     def __init__(
@@ -28,6 +30,7 @@ class MapParticleFilter:
         seed: int = 42,
         use_hard_constraints: Optional[bool] = None,
         use_soft_constraints: Optional[bool] = None,
+        soft_constraints: Optional[SoftConstraints] = None,
     ) -> None:
         self.map = map_model
         self.cfg = config["pf"]
@@ -44,6 +47,7 @@ class MapParticleFilter:
             if use_soft_constraints is None
             else use_soft_constraints
         )
+        self.soft = soft_constraints
         self._resample = RESAMPLERS[self.cfg["resampling_method"]]
 
     # ------------------------------------------------------------------ constraints
@@ -55,12 +59,15 @@ class MapParticleFilter:
         return legal & ~self.map.check_wall_crossing(prev_xy, curr_xy)
 
     def _weigh(
-        self, weights: np.ndarray, prev_xy: np.ndarray, curr_xy: np.ndarray
+        self, weights: np.ndarray, prev_xy: np.ndarray, current: np.ndarray
     ) -> Tuple[np.ndarray, float]:
         """Return unnormalized updated weights and the fraction of rejected particles."""
+        curr_xy = current[:, :2]
         legal = self._is_legal(prev_xy, curr_xy)
         updated = np.where(legal, weights, 0.0)
-        if self.use_soft:
+        if self.use_soft and self.soft is not None:
+            updated = updated * np.exp(self.soft.log_likelihood(curr_xy, current[:, 2]))
+        elif self.use_soft:
             likelihood = self.map.query_soft_likelihood(curr_xy)
             updated = updated * likelihood ** self.cfg["soft_likelihood_beta"]
         return updated, float(1.0 - legal.mean())
@@ -117,7 +124,7 @@ class MapParticleFilter:
                 min(cfg["heading_noise_std_rad"] * scale, np.pi),
                 self.rng,
             )
-            updated, _ = self._weigh(weights, previous[:, :2], candidate[:, :2])
+            updated, _ = self._weigh(weights, previous[:, :2], candidate)
             if updated.sum() > 0.0:
                 return candidate, updated / updated.sum(), False
 
@@ -183,7 +190,7 @@ class MapParticleFilter:
             particles = propagate(
                 previous, *step, cfg["step_noise_std_m"], cfg["heading_noise_std_rad"], self.rng
             )
-            updated, reject_rate[k] = self._weigh(weights, previous[:, :2], particles[:, :2])
+            updated, reject_rate[k] = self._weigh(weights, previous[:, :2], particles)
             total = updated.sum()
             if total > 0.0:
                 weights = updated / total
@@ -240,8 +247,9 @@ def run_particle_filter(
     seed: int = 42,
     use_hard_constraints: Optional[bool] = None,
     use_soft_constraints: Optional[bool] = None,
+    soft_constraints: Optional[SoftConstraints] = None,
 ) -> FilterResult:
     """Convenience wrapper building a `MapParticleFilter` and running it once."""
     return MapParticleFilter(
-        map_model, config, seed, use_hard_constraints, use_soft_constraints
+        map_model, config, seed, use_hard_constraints, use_soft_constraints, soft_constraints
     ).run(steps)
