@@ -12,11 +12,15 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+data/full/
 outputs/results/
+outputs/soft_constraints/*.csv
+outputs/soft_constraints/*.npz
 *.png
 *.gif
 !docs/*.png
 !outputs/figures/*.png
+!outputs/soft_constraints/*.png
 
 # IDE / OS
 .vscode/

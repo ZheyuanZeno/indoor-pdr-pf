@@ -1,0 +1,60 @@
+{
+ "PF-Hard": null,
+ "distance 0.03": {
+  "distance": 0.03
+ },
+ "distance 0.1": {
+  "distance": 0.1
+ },
+ "distance 0.3": {
+  "distance": 0.3
+ },
+ "distance 1": {
+  "distance": 1
+ },
+ "direction_raw 0.1": {
+  "direction_raw": 0.1
+ },
+ "direction_raw 0.3": {
+  "direction_raw": 0.3
+ },
+ "direction_raw 1": {
+  "direction_raw": 1
+ },
+ "direction_raw 3": {
+  "direction_raw": 3
+ },
+ "direction_raw 10": {
+  "direction_raw": 10
+ },
+ "visibility_raw 0.03": {
+  "visibility_raw": 0.03
+ },
+ "visibility_raw 0.1": {
+  "visibility_raw": 0.1
+ },
+ "visibility_raw 0.3": {
+  "visibility_raw": 0.3
+ },
+ "visibility_raw 1": {
+  "visibility_raw": 1
+ },
+ "visibility_raw 3": {
+  "visibility_raw": 3
+ },
+ "centerline 0.1": {
+  "centerline": 0.1
+ },
+ "centerline 0.3": {
+  "centerline": 0.3
+ },
+ "centerline 1": {
+  "centerline": 1
+ },
+ "centerline 3": {
+  "centerline": 3
+ },
+ "centerline 10": {
+  "centerline": 10
+ }
+}

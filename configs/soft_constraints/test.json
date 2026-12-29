@@ -1,0 +1,31 @@
+{
+ "PF-Hard": null,
+ "Distance (original)": {
+  "distance": 1.0
+ },
+ "Distance (tuned)": {
+  "distance": 0.01
+ },
+ "Direction (tuned)": {
+  "direction_raw": 0.1
+ },
+ "Visibility (tuned)": {
+  "visibility": 0.03
+ },
+ "Centerline (tuned)": {
+  "centerline": 0.03
+ },
+ "Direction + Visibility": {
+  "direction_raw": 0.1,
+  "visibility": 0.03
+ },
+ "Direction (strength 1)": {
+  "direction_raw": 1.0
+ },
+ "Visibility (strength 1)": {
+  "visibility": 1.0
+ },
+ "Centerline (strength 1)": {
+  "centerline": 1.0
+ }
+}

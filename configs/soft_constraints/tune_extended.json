@@ -1,0 +1,28 @@
+{
+ "PF-Hard": null,
+ "distance 0.01": {
+  "distance": 0.01
+ },
+ "direction_raw 0.03": {
+  "direction_raw": 0.03
+ },
+ "visibility 0.01": {
+  "visibility": 0.01
+ },
+ "centerline 0.03": {
+  "centerline": 0.03
+ },
+ "combo dir0.1+vis0.03": {
+  "direction_raw": 0.1,
+  "visibility": 0.03
+ },
+ "combo dir0.3+vis0.1": {
+  "direction_raw": 0.3,
+  "visibility": 0.1
+ },
+ "combo dir0.1+vis0.03+cen0.03": {
+  "direction_raw": 0.1,
+  "visibility": 0.03,
+  "centerline": 0.03
+ }
+}
