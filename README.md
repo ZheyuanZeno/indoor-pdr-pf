@@ -16,6 +16,10 @@
 
 全部结果：[每条轨迹的误差](outputs/summary.md)、[详细指标](outputs/metrics.csv)、[17 张图](outputs/figures)。
 
+## 软约束对比实验
+
+用官方数据集全部 14 个楼层重新检验了软约束，另外测了方向、前方可走距离和走廊中线三种。在 576 条测试轨迹上，没有一种比 PF-Hard 有可以证实的改善，原来的离墙距离软约束会让误差增加 0.26 米。详见[实验报告](docs/soft_constraints/report.md)。
+
 ## 环境配置
 
 需要 Python 3.12（在 3.12.10、Windows 11 上测试过）。在本文件夹打开 PowerShell：
@@ -65,6 +69,7 @@ python -m venv .venv
 | A 评估 | `src/evaluation/` | 误差指标与画图 |
 | B PDR | `src/pdr/` | 姿态解算、检步、步长、开环轨迹 |
 | C 粒子滤波 | `src/pf/` | 运动模型、重采样、地图约束、粒子全灭恢复 |
+| 软约束实验 | `src/map_data/soft_constraints.py`、`scripts/*_soft_constraints.py` | 四种软约束、调参与测试、统计和画图 |
 
 ## 需要知道的几点
 

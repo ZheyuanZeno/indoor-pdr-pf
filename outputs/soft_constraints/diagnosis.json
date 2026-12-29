@@ -1,0 +1,40 @@
+{
+  "traces": 384,
+  "traces_wrong": 113,
+  "waypoints_within_0.8m_of_wall": 0.27820473409160773,
+  "angle_to_corridor_axis_deg_p50_p75_p90": [
+    7.5,
+    17.3,
+    44.4
+  ],
+  "straight_corridor_errors": {
+    "waypoints": 986,
+    "median_along_m": 1.48,
+    "median_across_m": 0.76,
+    "share_of_squared_error_along": 0.707
+  },
+  "pf_hard_mean_error_m": {
+    "as_is": 2.8,
+    "with_true_total_distance": 2.13
+  },
+  "distance": {
+    "mean_gain_of_truth": 0.0449,
+    "truth_scores_higher": 0.471,
+    "truth_scores_higher_when_wrong": 0.593
+  },
+  "direction": {
+    "mean_gain_of_truth": 0.0144,
+    "truth_scores_higher": 0.625,
+    "truth_scores_higher_when_wrong": 0.761
+  },
+  "visibility": {
+    "mean_gain_of_truth": 0.1555,
+    "truth_scores_higher": 0.818,
+    "truth_scores_higher_when_wrong": 0.85
+  },
+  "centerline": {
+    "mean_gain_of_truth": -0.0354,
+    "truth_scores_higher": 0.354,
+    "truth_scores_higher_when_wrong": 0.407
+  }
+}
